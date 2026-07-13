@@ -4,7 +4,10 @@
 import os
 
 # التوكن: يفضل وضعه كمتغير بيئة BOT_TOKEN
-TOKEN = os.getenv("BOT_TOKEN", "ضع_التوكن_هنا")
+TOKEN = os.getenv("MTUyNjE1MjMzNTQ3NzMwOTQ2MA.GzhIR4.n8Y-hoZLfqKZl5a4rfnC8lS550n4Cm9qkBNeDw", "ضع_التوكن_هنا")
+
+# آيدي السيرفر - يخلي الأوامر تسجل فوراً بدل انتظار ساعة (Global sync)
+GUILD_ID = 1526152335477309460
 
 # آيدي رتبة الأدمن/الستريتر - وحدهم يقدرون يستخدمون أمر /قائمة
 STAFF_ROLE_ID = 1487500275160711263

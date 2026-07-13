@@ -84,11 +84,9 @@ class RatingModal(discord.ui.Modal, title="قيّم تجربتك معنا"):
         )
 
         files = []
-        # البانر الكبير (خلفية المجرة المتحركة)
         if os.path.exists(config.BRAND_BANNER_PATH):
             embed.set_image(url="attachment://galaxy_banner.gif")
             files.append(discord.File(config.BRAND_BANNER_PATH, filename="galaxy_banner.gif"))
-        # شعار Zyro Store كـ thumbnail (بجانب صورة العميل الظاهرة بالـ author)
         apply_brand(embed, files)
 
         if rating_channel:
@@ -97,7 +95,6 @@ class RatingModal(discord.ui.Modal, title="قيّم تجربتك معنا"):
         await interaction.response.send_message("✅ شكراً لك، تم إرسال تقييمك بنجاح!", ephemeral=True)
 
 
-# ---------- View: أزرار لوحة أدوات التذكرة (تقييم / دفع / قوانين) ----------
 class TicketToolsView(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
@@ -139,7 +136,6 @@ class TicketToolsView(discord.ui.View):
         await interaction.response.send_message(embed=embed, files=files if files else None)
 
 
-# ---------- الأمر: /اثبات - رفع صورة إثبات دفع بشكل خاص (لا يظهر بالتذكرة) ----------
 @bot.tree.command(name="اثبات", description="ارفع صورة إثبات الدفع بشكل خاص، ما يشوفها أحد بالتذكرة")
 @app_commands.describe(الصورة="صورة إثبات الدفع (سكرين شوت التحويل)")
 async def submit_proof(interaction: discord.Interaction, الصورة: discord.Attachment):
@@ -155,7 +151,7 @@ async def submit_proof(interaction: discord.Interaction, الصورة: discord.A
         icon_url=interaction.user.display_avatar.url,
     )
     embed.set_image(url=الصورة.url)
-    embed.set_footer(text=config.BRAND_FOOTER)  # نص فقط، بدون شعار عشان تبقى الرسالة بسيطة
+    embed.set_footer(text=config.BRAND_FOOTER)
 
     if proof_channel:
         await proof_channel.send(embed=embed)
@@ -166,7 +162,6 @@ async def submit_proof(interaction: discord.Interaction, الصورة: discord.A
     )
 
 
-# ---------- الأمر: /قائمة - ينشر لوحة الأدوات داخل التذكرة (للإدارة فقط) ----------
 @bot.tree.command(name="قائمة", description="نشر قائمة الأدوات (تقييم / طرق الدفع / قوانين) داخل التذكرة")
 async def show_panel(interaction: discord.Interaction):
     if not is_staff(interaction.user) and not interaction.user.guild_permissions.administrator:
@@ -195,8 +190,10 @@ async def show_panel(interaction: discord.Interaction):
 async def on_ready():
     bot.add_view(TicketToolsView())
     try:
-        synced = await bot.tree.sync()
-        print(f"✅ تم تسجيل {len(synced)} أمر سلاش")
+        guild = discord.Object(id=config.GUILD_ID)
+        bot.tree.copy_global_to(guild=guild)
+        synced = await bot.tree.sync(guild=guild)
+        print(f"✅ تم تسجيل {len(synced)} أمر سلاش بسيرفرك مباشرة (فوري)")
     except Exception as e:
         print(f"⚠️ خطأ بمزامنة الأوامر: {e}")
     print(f"✅ البوت شغال: {bot.user}")

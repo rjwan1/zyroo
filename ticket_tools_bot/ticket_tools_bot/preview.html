@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>معاينة بوت أدوات التذكرة</title>
+<style>
+  :root{
+    --bg:#313338; --embed-bg:#2b2d31; --text:#dbdee1; --muted:#949ba4;
+    --panel:#2B2D42; --payment:#9B59B6; --rules:#E67E22; --rating:#8E44AD; --blurple:#5865F2;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'gg sans','Noto Sans Arabic',-apple-system,sans-serif;
+    padding:30px 16px 60px;display:flex;flex-direction:column;align-items:center;gap:36px;}
+  h2.section-title{color:var(--muted);font-size:13px;letter-spacing:.5px;text-transform:uppercase;
+    width:100%;max-width:520px;margin:0 0 -18px 0;border-bottom:1px solid #3f4147;padding-bottom:8px;}
+  .msg{width:100%;max-width:520px;display:flex;gap:12px;}
+  .avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#5865F2,#9B59B6);}
+  .body{flex:1;min-width:0;}
+  .who{font-weight:600;font-size:15px;margin-bottom:4px;}
+  .who .tag{color:var(--muted);font-size:12px;font-weight:400;margin-right:6px;}
+  .cmd{font-size:14px;color:#c9cdfb;background:#3b3d8a33;display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:6px;margin-bottom:6px;}
+  .embed{border-radius:4px;background:var(--embed-bg);border-inline-start:4px solid var(--blurple);
+    padding:12px 16px;max-width:440px;}
+  .embed.panel{border-inline-start-color:var(--panel);}
+  .embed.payment{border-inline-start-color:var(--payment);}
+  .embed.rules{border-inline-start-color:var(--rules);}
+  .embed.rating{border-inline-start-color:var(--rating);}
+  .embed .title{font-weight:700;font-size:15px;margin-bottom:6px;}
+  .embed .desc{font-size:14px;color:var(--text);line-height:1.6;white-space:pre-line;}
+  .embed .field{margin-top:8px;font-size:13px;}
+  .embed .field .label{color:var(--muted);font-size:11px;text-transform:uppercase;margin-bottom:2px;}
+  .embed img.media{width:100%;border-radius:4px;margin-top:10px;display:block;}
+  .embed .video-ph{margin-top:10px;background:#1e1f22;border-radius:4px;height:140px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;gap:8px;}
+  .embed .footer{margin-top:10px;font-size:11px;color:var(--muted);}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .btn{padding:8px 16px;border-radius:4px;font-size:14px;font-weight:500;border:none;color:#fff;}
+  .btn.green{background:#3ba55d;} .btn.blurple{background:var(--blurple);} .btn.grey{background:#4e5058;}
+  .note{max-width:520px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8;}
+</style>
+</head>
+<body>
+
+  <h2 class="section-title">1) الأدمن يكتب الأمر داخل التذكرة</h2>
+  <div class="msg">
+    <div class="avatar"></div>
+    <div class="body">
+      <div class="who">الأدمن <span class="tag">اليوم 8:10 م</span></div>
+      <div class="cmd">⚡ /قائمة</div>
+      <div class="embed panel" style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="flex:1;">
+          <div class="title">✦ لوحة خدمات التذكرة ✦</div>
+          <div class="desc">┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+⭐ <b>تقييم</b> — قيّم تجربتك معنا
+💳 <b>طرق الدفع</b> — شوف وسائل الدفع المتاحة
+📜 <b>قوانين نيترو</b> — اطّلع على القوانين قبل الطلب
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈</div>
+          <div class="btn-row">
+            <button class="btn green">⭐ تقييم</button>
+            <button class="btn blurple">💳 طرق الدفع</button>
+            <button class="btn grey">📜 قوانين نيترو</button>
+          </div>
+          <div class="footer">✦ Zyro Store ✦</div>
+        </div>
+        <img src="zyro_logo.png" style="width:70px;height:70px;border-radius:8px;background:#0a0e27;padding:6px;object-fit:cover;flex-shrink:0;">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">2) الزر "طرق الدفع" (يطلع بنفس التذكرة)</h2>
+  <div class="msg">
+    <div class="avatar"></div>
+    <div class="body">
+      <div class="who">البوت <span class="tag">اليوم 8:11 م</span></div>
+      <div class="embed payment" style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="flex:1;">
+          <div class="title">💳 طرق الدفع المتاحة</div>
+          <div class="desc" style="margin-bottom:8px;">اختر الوسيلة المناسبة لك 👇</div>
+          <div class="field"><div class="label">✦ STC Pay</div><code style="background:#1e1f22;padding:2px 6px;border-radius:4px;">05XXXXXXXX</code></div>
+          <div class="field"><div class="label">✦ تحويل بنكي</div><code style="background:#1e1f22;padding:2px 6px;border-radius:4px;">SAXXXXXXXXXXXXXXXXXXXXX</code></div>
+          <div class="field"><div class="label">✦ Apple Pay</div><code style="background:#1e1f22;padding:2px 6px;border-radius:4px;">متاح عند الطلب</code></div>
+          <div class="field">📌 بعد التحويل، ألصق صورة الإثبات هنا بالتذكرة مباشرة ✦</div>
+          <div class="footer">✦ Zyro Store ✦</div>
+        </div>
+        <img src="zyro_logo.png" style="width:70px;height:70px;border-radius:8px;background:#0a0e27;padding:6px;object-fit:cover;flex-shrink:0;">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">3) الزر "قوانين نيترو" (نص + فيديو)</h2>
+  <div class="msg">
+    <div class="avatar"></div>
+    <div class="body">
+      <div class="who">البوت <span class="tag">اليوم 8:12 م</span></div>
+      <div class="embed rules" style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="flex:1;">
+          <div class="title">📜 قوانين هدايا/بوستات النيترو</div>
+          <div class="desc">1. يمنع طلب استرجاع الهدية بعد إرسالها.
+2. التسليم خلال 24 ساعة من تأكيد الدفع.
+3. أي مشكلة بالهدية تواصل مع الإدارة فوراً.
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈</div>
+          <div class="video-ph">▶ فيديو nitro_rules.mp4</div>
+          <div class="footer">✦ Zyro Store ✦</div>
+        </div>
+        <img src="zyro_logo.png" style="width:70px;height:70px;border-radius:8px;background:#0a0e27;padding:6px;object-fit:cover;flex-shrink:0;">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">4) العميل يضغط "تقييم" → تفتح له نافذة كتابة</h2>
+  <div class="msg">
+    <div class="avatar"></div>
+    <div class="body">
+      <div class="who">أنت (خاص) <span class="tag">Modal</span></div>
+      <div class="embed" style="border-inline-start-color:#4e5058; max-width:400px;">
+        <div class="title" style="margin-bottom:10px;">قيّم تجربتك معنا</div>
+        <div class="field"><div class="label">تقييمك من 5</div>
+          <div style="background:#1e1f22;border:1px solid #3f4147;border-radius:4px;padding:8px 10px;margin-top:4px;color:var(--muted);">5</div>
+        </div>
+        <div class="field"><div class="label">تعليقك (اختياري)</div>
+          <div style="background:#1e1f22;border:1px solid #3f4147;border-radius:4px;padding:8px 10px;margin-top:4px;color:var(--muted);min-height:50px;">تعامل ممتاز وسرعة بالتسليم!</div>
+        </div>
+        <div class="btn-row"><button class="btn blurple">إرسال</button></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">5) روم التقييمات (تلقائي — اسم وحساب العميل يظهرون لحالهم)</h2>
+  <div class="msg">
+    <div class="avatar" style="background:linear-gradient(135deg,#F1C40F,#9B59B6);"></div>
+    <div class="body">
+      <div class="who">البوت <span class="tag">اليوم 8:14 م</span></div>
+      <div class="embed rating" style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="flex:1;">
+          <div class="who" style="font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#5865F2,#9B59B6);display:inline-block;"></span>
+            Abdullah
+          </div>
+          <div class="title">🌟 تقييم جديد وصل!</div>
+          <div class="desc">### ⭐⭐⭐⭐⭐
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+تعامل ممتاز وسرعة بالتسليم!
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈</div>
+          <div style="display:flex; gap:24px; margin-top:8px;">
+            <div class="field"><div class="label">👤 العميل</div>@Abdullah</div>
+            <div class="field"><div class="label">🎫 التذكرة</div>#ticket-abdullah</div>
+          </div>
+          <img class="media" src="galaxy_banner.gif" alt="banner">
+          <div class="footer">✦ Zyro Store ✦</div>
+        </div>
+        <img src="zyro_logo.png" style="width:70px;height:70px;border-radius:50%;background:#0a0e27;padding:6px;object-fit:cover;flex-shrink:0;">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">6) العميل يرسل الإثبات بشكل خاص (ما يشوفه أحد بالتذكرة)</h2>
+  <div class="msg">
+    <div class="avatar"></div>
+    <div class="body">
+      <div class="who">أنت (خاص) <span class="tag">ephemeral</span></div>
+      <div class="cmd">⚡ /اثبات الصورة: [مرفق]</div>
+      <div class="embed" style="border-inline-start-color:#2ECC71; max-width:400px;">
+        <div class="desc">✅ تم استلام إثبات الدفع بنجاح (خاص تماماً، ما شافه أحد بالتذكرة).</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">7) روم الإثبات (تلقائي، صورة فقط)</h2>
+  <div class="msg">
+    <div class="avatar" style="background:linear-gradient(135deg,#2ECC71,#27AE60);"></div>
+    <div class="body">
+      <div class="who">البوت <span class="tag">اليوم 8:15 م</span></div>
+      <div class="embed" style="border-inline-start-color:#2ECC71;">
+        <div class="who" style="font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+          <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#5865F2,#9B59B6);display:inline-block;"></span>
+          إثبات من Abdullah
+        </div>
+        <img class="media" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop" alt="proof" style="margin-top:0;">
+        <div class="footer">✦ Zyro Store ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    معاينة تقريبية لشكل الرسائل داخل ديسكورد. بانر المجرة بالقسم 5 هو نفس الملف الحقيقي المرفق مع البوت، وصورة الإثبات بالقسم 6 مثال فقط.
+  </div>
+
+</body>
+</html>
